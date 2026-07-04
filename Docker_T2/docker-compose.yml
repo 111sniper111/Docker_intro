@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  sensor:
+    image: python:3.10-slim
+    container_name: sensor_simulator
+    working_dir: /app
+    command: python -u sensor.py
+    volumes:
+      - shared_sensor_data:/data
+      - ./sensor.py:/app/sensor.py
+
+  logger:
+    image: python:3.10-slim
+    container_name: logger_service
+    working_dir: /app
+    command: python -u logger.py
+    volumes:
+      - shared_sensor_data:/data
+      - ./logger.py:/app/logger.py
+
+volumes:
+  shared_sensor_data:
